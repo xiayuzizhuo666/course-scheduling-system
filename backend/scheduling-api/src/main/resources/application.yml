@@ -1,0 +1,63 @@
+server:
+  port: 8080
+  servlet:
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+
+spring:
+  application:
+    name: scheduling-api
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+  mvc:
+    throw-exception-if-no-handler-found: true
+  web:
+    resources:
+      add-mappings: false
+  http:
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+  datasource:
+    hikari:
+      connection-init-sql: SET NAMES utf8mb4
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQLDialect
+        connection:
+          charset: UTF-8
+          useUnicode: true
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    locations: classpath:db/migration
+  messages:
+    encoding: UTF-8
+
+scheduling:
+  storage:
+    type: jpa
+
+sa-token:
+  token-name: Authorization
+  timeout: 2592000
+  is-read-cookie: false
+  is-share: true
+  token-style: random-128
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
