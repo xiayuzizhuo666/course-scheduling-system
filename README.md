@@ -1,8 +1,6 @@
 # 智能课程排课系统
 
-<p align="center">
-  <img src="docs/images/logo.png" alt="智能课程排课系统" width="200">
-</p>
+
 
 <p align="center">
   <strong>基于 Spring Boot + Vue 3 的智能课程排课解决方案</strong>
